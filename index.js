@@ -1,17 +1,10 @@
+require("dotenv").config()
 
-require("dotenv").config();
+const app = require("./src/app")
+const connectToDB = require("./src/config/db")
 
-const connectDB = require("./config/db");
-const app = require("./src/app");
+connectToDB()
 
-const PORT = process.env.PORT || 5000;
-
-const startServer = async () => {
-    await connectDB();
-
-    app.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-};
-
-startServer();
+app.listen(3000, () => {
+    console.log("Server is running on port 3000")
+})
